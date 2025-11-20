@@ -1,0 +1,62 @@
+<section class="panel">
+  <h2>Create a short link</h2>
+  <form id="create-form" class="form">
+    <label>Long URL
+      <input id="url" name="url" type="url" placeholder="https://example.com/very/long/path" required />
+    </label>
+    <label>Custom code (optional, 6-8 alphanumeric)
+      <input id="code" name="code" type="text" pattern="[A-Za-z0-9]{6,8}" placeholder="ABC123" />
+    </label>
+    <div>
+      <button id="create-btn" type="submit" class="btn">Create</button>
+    </div>
+    <div id="create-message" class="muted"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Your links</h2>
+  <div id="links-table-container">
+    <% if (links.length===0) { %>
+      <p class="muted">No links yet. Create one above.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="links-table">
+            <thead>
+              <tr>
+                <th>Short</th>
+                <th>Target</th>
+                <th>Clicks</th>
+                <th>Last clicked</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="links-body">
+              <% links.forEach(l=> { %>
+                <tr data-code="<%= l.code %>">
+                  <td><a href="/<%= l.code %>" target="_blank" rel="noopener noreferrer">
+                      <%= l.code %>
+                    </a></td>
+                  <td class="truncate"><a href="<%= l.url %>" target="_blank" rel="noopener noreferrer">
+                      <%= l.url %>
+                    </a></td>
+                  <td>
+                    <%= l.clicks %>
+                  </td>
+                  <td>
+                    <%= l.last_clicked ? new Date(l.last_clicked).toLocaleString() : '-' %>
+                  </td>
+                  <td class="actions-cell">
+                    <a class="btn btn-primary btn-sm" href="/code/<%= l.code %>">Stats</a>
+                    <button class="btn btn-danger btn-sm delete-btn">Delete</button>
+                    <button class="btn btn-primary btn-sm copy-btn"
+                      data-copy="<%= baseUrl %>/<%= l.code %>">Copy</button>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <% } %>
+  </div>
+</section>

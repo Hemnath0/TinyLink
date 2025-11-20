@@ -1,0 +1,24 @@
+<section class="panel">
+  <h2>Stats for <%= link.code %>
+  </h2>
+  <div class="stats">
+    <p><strong>Short URL:</strong> <a href="<%= link.short %>">
+        <%= link.short %>
+      </a></p>
+    <p><strong>Target:</strong> <a href="<%= link.url %>">
+        <%= link.url %>
+      </a></p>
+    <p><strong>Clicks:</strong>
+      <%= link.clicks %>
+    </p>
+    <p><strong>Last clicked:</strong>
+      <%= link.last_clicked ? new Date(link.last_clicked).toLocaleString() : '-' %>
+    </p>
+    <p><strong>Created:</strong>
+      <%= new Date(link.created_at).toLocaleString() %>
+    </p>
+  </div>
+  <div style="margin-top:1rem">
+    <a class="btn btn-primary" href="/">Back</a>
+  </div>
+</section>
